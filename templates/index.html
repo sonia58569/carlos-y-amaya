@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>CRUD Flask + SQLite</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; background: #f4f4f9; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        input, textarea { width: 100%; padding: 8px; margin: 8px 0; box-sizing: border-box; }
+        button { background: #2ecc71; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 4px; }
+        .btn-edit { background: #3498db; color: white; padding: 5px 10px; text-decoration: none; border-radius: 4px; font-size: 14px; }
+        .btn-delete { background: #e74c3c; color: white; padding: 5px 10px; text-decoration: none; border-radius: 4px; font-size: 14px; }
+        ul { list-style: none; padding: 0; }
+        li { background: white; padding: 15px; margin-bottom: 10px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+
+    <h2>Añadir Nueva Tarea (Crear)</h2>
+    <div class="card">
+        <form action="/crear" method="POST">
+            <input type="text" name="titulo" placeholder="Título de la tarea" required>
+            <textarea name="descripcion" placeholder="Descripción (opcional)"></textarea>
+            <button type="submit">Guardar Tarea</button>
+        </form>
+    </div>
+
+    <h2>Mis Tareas (Leer)</h2>
+    <ul>
+        {% for tarea in tareas %}
+        <li>
+            <div>
+                <strong>{{ tarea['titulo'] }}</strong>
+                <p style="margin: 5px 0 0 0; color: #666;">{{ tarea['descripcion'] }}</p>
+            </div>
+            <div>
+                <a href="/editar/{{ tarea['id'] }}" class="btn-edit">Editar</a>
+                <a href="/eliminar/{{ tarea['id'] }}" class="btn-delete" onclick="return confirm('¿Seguro que deseas eliminar?')">Eliminar</a>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
